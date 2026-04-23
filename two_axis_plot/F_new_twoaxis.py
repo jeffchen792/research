@@ -143,21 +143,21 @@ ax1.set_ylim(-5, 15)
 
 # --- 右上軸 (Rotation) ---
 ax3.set_xlabel(r'Rotation Angle ($^\circ$)', fontsize=20, fontweight='bold', labelpad=10, color='darkred')
-ax2.set_ylabel('Rotation Energy (eV)', fontsize=20, fontweight='bold', labelpad=20, color='darkred', rotation=270)
+ax2.set_ylabel('Interlayer Energy (eV)', fontsize=20, fontweight='bold', labelpad=20, color='darkred', rotation=270)
 ax3.tick_params(axis='x', colors='darkred', labelsize=16, width=2)
 ax2.tick_params(axis='y', colors='darkred', labelsize=16, width=2)
 # 設定右 Y 軸範圍 (讓旋轉曲線在圖中位置適中，不要跟距離曲線完全重疊)
 ax2.set_ylim(-4, -1.0) 
 
 # --- 標題 ---
-plt.title(r'6F-HBC e2a_8', fontsize=24, fontweight='bold', pad=30)
+plt.title(r'6F-HBC ', fontsize=24, fontweight='bold', pad=30)
 
 # --- 合併圖例 ---
 # 收集所有線條物件
 lines = [l1, l2, l3, l4]
 labels = [l.get_label() for l in lines]
 # 放在圖表內部合適的位置，或者上方
-ax1.legend(lines, labels, loc='upper center', fontsize=14, ncol=2, frameon=True, shadow=True)
+ax1.legend(lines, labels, loc='upper center', fontsize=16, ncol=2, frameon=True, shadow=True)
 
 # 網格 (只畫 ax1 的即可，不然會太亂)
 ax1.grid(True, linestyle='--', alpha=0.4)

@@ -93,15 +93,15 @@ plt.figure(figsize=(9, 7))
 
 # 1. PBE+D3BJ (藍色實線)
 plt.plot(distances, pbe_delta, 'o-', color='#1f77b4', linewidth=3, markersize=9, 
-         label='PBE + D3BJ', zorder=5)
+         label='PBE ', zorder=5)
 
 # 2. r2scan+rVV10 (紅色虛線)
 plt.plot(distances, r2scan_delta, 's--', color='#d62728', linewidth=3, markersize=9, 
-         label='r2scan + rVV10', zorder=4)
+         label='r2scan ', zorder=4)
 
 # 3. DeepMD (新增：紫色點劃線)
 plt.plot(distances, deepmd_delta, '^-.', color='#8e44ad', linewidth=3, markersize=10, 
-         label='DeepMD Potential', zorder=6)
+         label='DeePMD ', zorder=6)
 
 # 標題與標籤嚴格遵守原本設定
 plt.title('Reaction Path of 6F-HBC Bond Breaking', fontsize=20, fontweight='bold', pad=20)
@@ -112,11 +112,11 @@ plt.xticks(fontsize=14)
 plt.yticks(fontsize=14)
 plt.grid(True, linestyle='--', alpha=0.5)
 plt.legend(fontsize=14, loc='best') 
-plt.xlim(0 , 1.3)
+#plt.xlim(0 , 0.8)
 plt.ylim(-0.2, 3.5) # 根據需要調整，或註解掉讓它自動抓
 
 plt.tight_layout()
-plt.xlim(0 , 1.3)
+
 # 檔名嚴格遵守原本設定
 plt.savefig('F_Bond_Breaking.png', dpi=300)
 plt.show()

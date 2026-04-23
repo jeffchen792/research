@@ -97,8 +97,8 @@ def main():
     plt.figure(figsize=(7,7))
     
     # Scatter Plots
-    plt.scatter(tref, tpred, s=8, alpha=0.6, label=f"Train (n={st_t['n']})", color=c_train)
-    plt.scatter(vref, vpred, s=8, alpha=0.5, label=f"Valid (n={st_v['n']})", color=c_valid)
+    plt.scatter(tref, tpred, s=8, alpha=0.6, label=f"Train", color=c_train)
+    plt.scatter(vref, vpred, s=8, alpha=0.5, label=f"Valid", color=c_valid)
     
     # Diagonal Line
     plt.plot([mn-pad, mx+pad], [mn-pad, mx+pad], '--', color="gray", linewidth=1)
@@ -115,14 +115,14 @@ def main():
     plt.ylim(mn-pad, mx+pad)
     plt.xlabel("Reference force (eV/Å)", fontsize=16, fontweight='bold',labelpad=5) # Updated unit common for force
     plt.ylabel("Predicted force (eV/Å)", fontsize=16, fontweight='bold',labelpad=5)
-    plt.title("Force Parity Plot: Train vs Validation", fontsize=20, fontweight='bold',pad=10)
+    plt.title("Force Parity Plot", fontsize=20, fontweight='bold',pad=10)
     #plt.legend(loc="upper left")
     plt.legend(loc='upper left',frameon=True,prop={'size': 14, 'weight': 'bold'})
     plt.grid(alpha=0.2)
 
     # 6. Colored Statistics Text
-    txt_t = fr"Train   RMSE={st_t['rmse']:.4g}eV/Å  $R^2$={st_t['r2']:.4g}"
-    txt_v = fr"Valid   RMSE={st_v['rmse']:.4g}eV/Å  $R^2$={st_v['r2']:.4g}"
+    txt_t = fr"Train:  RMSE={st_t['rmse']:.4g}eV/Å  $R^2$={st_t['r2']:.4g}"
+    txt_v = fr"Valid:  RMSE={st_v['rmse']:.4g}eV/Å  $R^2$={st_v['r2']:.4g}"
     
     ax = plt.gca()
 

@@ -47,7 +47,7 @@ fig, ax = plt.subplots(figsize=(10, 8))
 
 # 畫 2D 能量等高線 (類似助理的 plot_trisurf，但這是 2D 版)
 # cmap='magma' 讓低能量(深井)呈現暗色，高能量呈現亮色
-contour = ax.tricontourf(x, y, pe, levels=60, cmap='magma', vmin=-1.0, vmax=0.0)
+contour = ax.tricontourf(x, y, pe, levels=np.linspace(-1.0, 0, 60), cmap='magma', extend='both')
 
 # 加入 Colorbar (標示精準的 eV 單位)
 cbar = fig.colorbar(contour, ax=ax, shrink=0.8)

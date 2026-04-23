@@ -84,7 +84,9 @@ def main():
     # 3. Process Data (Per atom or Total)
     tref, tpred, tpa = prepare_energy(train_data)
     vref, vpred, vpa = prepare_energy(valid_data)
-    
+
+
+
     per_atom = tpa or vpa
     if tpa != vpa:
         print("Warning: train/valid per-atom detection differs; proceeding with per-atom if any.")
@@ -101,6 +103,8 @@ def main():
     # 5. Compute Statistics
     st_t = stats(tref, tpred)
     st_v = stats(vref, vpred)
+    st_t['rmse'] *= 1000
+    st_v['rmse'] *= 1000
 
     # 6. Plotting
     # Define Colors
@@ -110,8 +114,8 @@ def main():
     plt.figure(figsize=(7,7))
 
     # Scatter Plots
-    plt.scatter(tref, tpred, s=8, alpha=0.6, label=f"Train (n={st_t['n']})", color=c_train, )
-    plt.scatter(vref, vpred, s=8, alpha=0.5, label=f"Valid (n={st_v['n']})", color=c_valid, )
+    plt.scatter(tref, tpred, s=8, alpha=0.6, label=f"Train", color=c_train, )
+    plt.scatter(vref, vpred, s=8, alpha=0.5, label=f"Valid", color=c_valid, )
 
     # Diagonal Line (Ideal)
     plt.plot([mn-pad, mx+pad], [mn-pad, mx+pad], '-', color="gray", linewidth=1)
@@ -127,18 +131,18 @@ def main():
     plt.xlim(mn-pad, mx+pad)
     plt.ylim(mn-pad, mx+pad)
     
-    xlabel = "Reference energy per atom (eV)" if per_atom else "Reference energy (eV)"
-    ylabel = "Predicted energy per atom (eV)" if per_atom else "Predicted energy (eV)"
+    xlabel = "Reference energy/atom (eV)" if per_atom else "Reference energy (meV)"
+    ylabel = "Predicted energy/atom (eV)" if per_atom else "Predicted energy (meV)"
     plt.xlabel(xlabel, fontsize=16, fontweight='bold', labelpad=5)
     plt.ylabel(ylabel, fontsize=16, fontweight='bold', labelpad=5)
-    plt.title("Energy Parity Plot: Train vs Validation", fontsize=20, fontweight='bold' , pad=10)
+    plt.title("Energy Parity Plot", fontsize=20, fontweight='bold' , pad=10)
     #plt.legend(loc="upper left" , fontsize=14 , fontweight='bold')
     plt.legend(loc='upper left',frameon=True,prop={'size': 14, 'weight': 'bold'})
     plt.grid(alpha=0.2)
 
     # 7. Add Colored Statistics Text
-    txt_t = fr"Train   RMSE={st_t['rmse']:.4g}ev  $R^2$={st_t['r2']:.4g}"
-    txt_v = fr"Valid   RMSE={st_v['rmse']:.4g}ev  $R^2$={st_v['r2']:.4g}"
+    txt_t = fr"Train: RMSE={st_t['rmse']:.4g} meV/atom  $R^2$={st_t['r2']:.4g}"
+    txt_v = fr"Valid: RMSE={st_v['rmse']:.4g} meV/atom  $R^2$={st_v['r2']:.4g}"
     
     # Get Current Axes
     ax = plt.gca()

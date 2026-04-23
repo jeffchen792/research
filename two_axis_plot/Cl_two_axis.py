@@ -152,18 +152,18 @@ ax1.set_ylim(-5, 15)
 
 # 右上軸 (Rotation)
 ax3.set_xlabel(r'Rotation Angle ($^\circ$)', fontsize=20, fontweight='bold', labelpad=10, color='darkred')
-ax2.set_ylabel('Rotation Energy (eV)', fontsize=20, fontweight='bold', labelpad=20, color='darkred', rotation=270)
+ax2.set_ylabel('Interlayer energy eV)', fontsize=20, fontweight='bold', labelpad=20, color='darkred', rotation=270)
 ax3.tick_params(axis='x', colors='darkred', labelsize=16, width=2)
 ax2.tick_params(axis='y', colors='darkred', labelsize=16, width=2)
 ax2.set_ylim(-6, -2.5) 
 
 # 標題 (已更新)
-plt.title(r'6Cl-HBC e2a_8', fontsize=24, fontweight='bold', pad=30)
+plt.title(r'6Cl-HBC ', fontsize=24, fontweight='bold', pad=30)
 
 # 合併圖例
 lines = [l1, l2, l3, l4]
 labels = [l.get_label() for l in lines]
-ax1.legend(lines, labels, loc='upper center', fontsize=14, ncol=2, frameon=True, shadow=True)
+ax1.legend(lines, labels, loc='upper center', fontsize=16, ncol=2, frameon=True, shadow=True)
 
 ax1.grid(True, linestyle='--', alpha=0.4)
 

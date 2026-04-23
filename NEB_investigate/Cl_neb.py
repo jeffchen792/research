@@ -96,15 +96,15 @@ plt.figure(figsize=(9, 7))
 
 # 1. PBE+D3BJ (藍色實線)
 plt.plot(distances, pbe_delta, 'o-', color='#1f77b4', linewidth=3, markersize=9, 
-         label='PBE + D3BJ', zorder=5)
+         label='PBE ', zorder=5)
 
 # 2. r2scan+rVV10 (紅色虛線)
 plt.plot(distances, r2scan_delta, 's--', color='#d62728', linewidth=3, markersize=9, 
-         label='r2scan + rVV10', zorder=4)
+         label='r2scan ', zorder=4)
 
 # 3. DeepMD (新增：紫色點劃線)
 plt.plot(distances, deepmd_delta, '^-.', color='#8e44ad', linewidth=3, markersize=10, 
-         label='DeepMD ', zorder=6)
+         label='DeePMD ', zorder=6)
 
 # 標題與設定 (完全不動)
 plt.title('Reaction Path of 6Cl-HBC Bond Breaking', fontsize=20, fontweight='bold', pad=20)
@@ -118,7 +118,7 @@ plt.legend(fontsize=14, loc='best')
 
 
 # Y 軸範圍 (維持你原本針對 Cl 的設定)
-plt.xlim(0 , 1.3)
+#plt.xlim(0 , 0.8)
 plt.ylim(-0.2, 2.2) 
 plt.tight_layout()
 
